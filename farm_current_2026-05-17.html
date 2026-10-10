@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>畑の今 2026-05-17</title>
+<style>
+  body {
+    margin: 0;
+    padding: 20px;
+    font-family: "Hiragino Sans", "Yu Gothic", sans-serif;
+    background: linear-gradient(180deg, #87CEEB 0%, #B8E0D2 40%, #8B6F47 100%);
+    min-height: 100vh;
+  }
+  h1 {
+    text-align: center;
+    color: #2d4a2b;
+    margin-bottom: 4px;
+  }
+  .date {
+    text-align: center;
+    color: #4a5a3a;
+    margin-bottom: 20px;
+    font-size: 14px;
+  }
+  .farm {
+    max-width: 900px;
+    margin: 0 auto;
+    background: #6b4423;
+    border: 6px solid #4a2f17;
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+  }
+  .row {
+    display: grid;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .row.three { grid-template-columns: 1fr 1fr 1fr; }
+  .row.two   { grid-template-columns: 1fr 1fr; }
+  .row:last-child { margin-bottom: 0; }
+  .plot {
+    background: linear-gradient(180deg, #8B5A3C 0%, #6B4226 100%);
+    border: 3px solid #3d2817;
+    border-radius: 8px;
+    padding: 12px;
+    position: relative;
+    min-height: 180px;
+    overflow: hidden;
+  }
+  .plot::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      repeating-linear-gradient(90deg, transparent 0 28px, rgba(0,0,0,0.08) 28px 30px);
+    pointer-events: none;
+  }
+  .plot-label {
+    color: #fff;
+    font-weight: bold;
+    font-size: 13px;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.6);
+    position: relative;
+    z-index: 2;
+  }
+  .plot-status {
+    color: #ffeaa7;
+    font-size: 11px;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.6);
+    position: relative;
+    z-index: 2;
+    margin-bottom: 8px;
+  }
+  .veggies {
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-end;
+    height: 110px;
+    position: relative;
+    z-index: 2;
+  }
+  .veg {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 40px;
+    line-height: 1;
+  }
+  .veg .name {
+    font-size: 10px;
+    color: #fff;
+    margin-top: 4px;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.7);
+  }
+  .stage {
+    font-size: 9px;
+    color: #ffeaa7;
+    margin-top: 2px;
+  }
+  .legend {
+    max-width: 900px;
+    margin: 20px auto 0;
+    background: rgba(255,255,255,0.85);
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-size: 12px;
+    color: #333;
+  }
+  .legend strong { color: #2d4a2b; }
+  .sun {
+    position: fixed;
+    top: 30px;
+    right: 40px;
+    font-size: 50px;
+    filter: drop-shadow(0 0 10px gold);
+  }
+</style>
+</head>
+<body>
+
+<div class="sun">☀️</div>
+
+<h1>🌱 我が家の畑（30㎡ / 5畝）</h1>
+<div class="date">2026年5月17日 現在</div>
+
+<div class="farm">
+
+  <!-- 上段 -->
+  <div class="row three">
+    <div class="plot">
+      <div class="plot-label">A畝　じゃがいも</div>
+      <div class="plot-status">🌿 生育中 / 収穫 6〜7月</div>
+      <div class="veggies">
+        <div class="veg">🥔<span class="name">じゃがいも</span><span class="stage">花芽前</span></div>
+        <div class="veg">🥔<span class="name"></span></div>
+        <div class="veg">🥔<span class="name"></span></div>
+      </div>
+    </div>
+    <div class="plot">
+      <div class="plot-label">B畝　パクチー/カリフラワー/三度豆</div>
+      <div class="plot-status">🌿 生育中 / 収穫 7〜8月</div>
+      <div class="veggies">
+        <div class="veg">🌿<span class="name">パクチー</span></div>
+        <div class="veg">🥦<span class="name">カリフラワー</span></div>
+        <div class="veg">🫛<span class="name">三度豆</span></div>
+      </div>
+    </div>
+    <div class="plot">
+      <div class="plot-label">G畝　さつまいも</div>
+      <div class="plot-status">🌱 植付直後 / 収穫 10〜11月</div>
+      <div class="veggies">
+        <div class="veg">🍠<span class="name">さつまいも</span><span class="stage">苗活着中</span></div>
+        <div class="veg">🍠</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 中段 -->
+  <div class="row two">
+    <div class="plot">
+      <div class="plot-label">C畝　とうもろこし</div>
+      <div class="plot-status">🌿 生育中 / 収穫 7〜8月</div>
+      <div class="veggies">
+        <div class="veg">🌽<span class="name">とうもろこし</span><span class="stage">膝丈</span></div>
+        <div class="veg">🌽</div>
+        <div class="veg">🌽</div>
+      </div>
+    </div>
+    <div class="plot">
+      <div class="plot-label">E畝　しょうが ★今月植え付け</div>
+      <div class="plot-status">🌱 植付直後 / 収穫 10〜11月</div>
+      <div class="veggies">
+        <div class="veg">🫚<span class="name">しょうが</span><span class="stage">発芽待ち</span></div>
+        <div class="veg">🫚</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 下段 -->
+  <div class="row two">
+    <div class="plot">
+      <div class="plot-label">D畝　にんじん / しそ</div>
+      <div class="plot-status">🌿 生育中 / 収穫 7〜9月</div>
+      <div class="veggies">
+        <div class="veg">🥕<span class="name">にんじん</span><span class="stage">本葉展開</span></div>
+        <div class="veg">🌿<span class="name">しそ</span></div>
+        <div class="veg">🥕</div>
+      </div>
+    </div>
+    <div class="plot">
+      <div class="plot-label">F畝　エダマメ → 秋にんにく</div>
+      <div class="plot-status">🌱 播種直後 / 収穫 8月</div>
+      <div class="veggies">
+        <div class="veg">🫛<span class="name">エダマメ</span><span class="stage">発芽〜双葉</span></div>
+        <div class="veg">🫛</div>
+        <div class="veg">🫛</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="legend">
+  <strong>📅 5月17日のメモ</strong><br>
+  ・じゃがいも(A)・とうもろこし(C)・にんじんしそ(D)・B畝の3種は 4月までに播種/定植済み、順調に生育中。<br>
+  ・<strong>しょうが(E)・さつまいも(G)・エダマメ(F)は今月植え付け</strong>たばかり。これから活着・発芽フェーズ。<br>
+  ・次のイベント：6〜7月のじゃがいも収穫 → A畝を秋大根/白菜への転換準備。<br>
+  ・F畝はエダマメ収穫(8月)後、10月ににんにく植え付けへバトンタッチ。
+</div>
+
+</body>
+</html>

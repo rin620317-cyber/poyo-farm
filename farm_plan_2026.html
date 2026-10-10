@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>畑プラン 2026</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic', sans-serif;
+      background: #f4efe6;
+      color: #333;
+      padding: 20px 16px 60px;
+    }
+
+    .container { max-width: 820px; margin: 0 auto; }
+
+    /* ── Header ── */
+    header { text-align: center; padding: 28px 0 20px; }
+    header h1 { font-size: 1.6rem; color: #4a6741; letter-spacing: .05em; }
+    header p  { color: #999; font-size: 0.82rem; margin-top: 6px; }
+
+    /* ── Farm ── */
+    .farm-label {
+      font-size: 0.8rem;
+      font-weight: bold;
+      color: #fff;
+      background: #5a3e28;
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 8px 8px 0 0;
+    }
+
+    .farm-wrap {
+      background: #5a3e28;
+      padding: 10px;
+      border-radius: 0 12px 12px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* Each row = 1畝 */
+    .farm-row {
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+    }
+
+    /* 畝 number label */
+    .row-num {
+      flex-shrink: 0;
+      width: 52px;
+      background: #3d2810;
+      color: #f0d090;
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 0.9rem;
+      text-align: center;
+      line-height: 1.4;
+      gap: 2px;
+    }
+    .row-num small {
+      font-size: 0.55rem;
+      opacity: 0.65;
+      font-weight: normal;
+    }
+
+    /* Plots area */
+    .row-plots {
+      flex: 1;
+      display: flex;
+      gap: 8px;
+    }
+
+    /* Individual plot card */
+    .plot {
+      flex: 1;          /* all plots equal flex = equal width within their row */
+      border-radius: 10px;
+      padding: 14px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-height: 130px;
+      box-shadow: inset 0 2px 4px rgba(255,255,255,0.18), 0 2px 6px rgba(0,0,0,0.18);
+      position: relative;
+    }
+
+    .plot-size {
+      font-size: 0.62rem;
+      font-weight: bold;
+      opacity: 0.55;
+      letter-spacing: .04em;
+    }
+
+    .plot-emoji { font-size: 2rem; line-height: 1; margin: 2px 0; }
+
+    .plot-name  { font-weight: bold; font-size: 0.95rem; line-height: 1.3; }
+
+    .plot-harvest { font-size: 0.72rem; opacity: 0.8; }
+
+    .plot-cost  { font-size: 0.74rem; font-weight: bold; margin-top: auto; padding-top: 4px; }
+    .cost-free  { color: #1e8a3c; }
+    .cost-new   { color: #b03020; }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-size: 0.6rem;
+      font-weight: bold;
+      background: rgba(255,255,255,0.38);
+      margin-bottom: 2px;
+    }
+
+    /* Multi-crop chips (畝②) */
+    .chip-row { display: flex; flex-wrap: wrap; gap: 4px; margin: 4px 0; }
+    .chip {
+      font-size: 0.8rem;
+      font-weight: bold;
+      background: rgba(255,255,255,0.28);
+      padding: 2px 7px;
+      border-radius: 5px;
+    }
+
+    /* Two-phase display (畝⑤R) */
+    .phases {
+      display: flex;
+      align-items: flex-start;
+      gap: 5px;
+      margin-top: 4px;
+      flex: 1;
+    }
+    .phase-block { flex: 1; font-size: 0.75rem; line-height: 1.5; }
+    .phase-season { font-size: 0.58rem; font-weight: bold; opacity: 0.68; }
+    .phase-crop   { font-size: 0.88rem; font-weight: bold; }
+    .phase-meta   { font-size: 0.62rem; opacity: 0.75; }
+    .phase-arrow  { font-size: 0.7rem; opacity: 0.45; flex-shrink: 0; align-self: center; }
+
+    /* ── Vegetable colors ── */
+    .plot-potato  { background: #c8905c; color: #3a1800; }
+    .plot-mixed   { background: #6db86d; color: #0a2a0a; }
+    .plot-sweet   { background: #9b6bb5; color: #1a0030; }
+    .plot-corn    { background: #f2c94c; color: #3a2800; }
+    .plot-ginger  { background: #d4a83c; color: #3a2000; }
+    .plot-carrot  { background: #e87030; color: #3a1000; }
+    .plot-garlic  { background: #b0d4a0; color: #1a2a0a; }
+
+    /* ── Section ── */
+    .section { margin-top: 36px; }
+    .section h2 {
+      font-size: 1rem;
+      color: #4a6741;
+      border-left: 4px solid #4a6741;
+      padding-left: 10px;
+      margin-bottom: 14px;
+    }
+
+    /* ── Budget table ── */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+      background: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,.08);
+    }
+    thead { background: #4a6741; color: #fff; }
+    th, td { padding: 10px 12px; text-align: left; }
+    tbody tr:nth-child(even) { background: #f5f0e8; }
+    tr.subtotal td  { font-weight: bold; background: #e8f0e4; }
+    tr.total td     { font-weight: bold; background: #4a6741; color: #fff; }
+    .tg { color: #1e8a3c; font-weight: bold; }
+    .tr { color: #b03020; font-weight: bold; }
+
+    /* ── Calendar ── */
+    .calendar {
+      background: #fff;
+      border-radius: 10px;
+      padding: 16px;
+      box-shadow: 0 2px 8px rgba(0,0,0,.08);
+    }
+    .cal-row {
+      display: flex;
+      gap: 12px;
+      padding: 9px 0;
+      border-bottom: 1px solid #eee;
+      font-size: 0.84rem;
+      align-items: baseline;
+    }
+    .cal-row:last-child { border-bottom: none; }
+    .cal-month { min-width: 96px; font-weight: bold; color: #4a6741; flex-shrink: 0; }
+
+    /* ── Tips ── */
+    .tips {
+      background: #fff7e6;
+      border-left: 4px solid #e8b84a;
+      border-radius: 0 10px 10px 0;
+      padding: 14px 18px;
+    }
+    .tips li { font-size: 0.83rem; margin-bottom: 8px; line-height: 1.55; list-style: none; }
+
+    /* ── Footer ── */
+    footer { text-align: center; margin-top: 44px; font-size: 0.75rem; color: #bbb; }
+
+    /* ── Mobile ── */
+    @media (max-width: 500px) {
+      .row-num { width: 42px; font-size: 0.78rem; }
+      .row-plots { flex-direction: column; }
+      .plot { min-height: 90px; }
+      header h1 { font-size: 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <h1>🌱 畑プラン 2026</h1>
+    <p>30㎡ ／ 5畝　　記録日: 2026年5月6日</p>
+  </header>
+
+  <!-- ═══ Farm Map ═══ -->
+  <div class="farm-label">📍 畝マップ（5畝）</div>
+  <div class="farm-wrap">
+
+    <!-- 畝① じゃがいも (1.0畝 全幅) -->
+    <div class="farm-row">
+      <div class="row-num">畝①<small>1.0畝</small></div>
+      <div class="row-plots">
+        <div class="plot plot-potato">
+          <div class="plot-emoji">🥔</div>
+          <div class="plot-name">じゃがいも</div>
+          <div class="plot-harvest">収穫: 6〜7月</div>
+          <div class="plot-cost">¥600（種いも）</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 畝② パクチー・カリフラワー・三度豆 (1.0畝 全幅) -->
+    <div class="farm-row">
+      <div class="row-num">畝②<small>1.0畝</small></div>
+      <div class="row-plots">
+        <div class="plot plot-mixed">
+          <div class="chip-row">
+            <span class="chip">🌿 パクチー</span>
+            <span class="chip">🥦 カリフラワー</span>
+            <span class="chip">🫘 三度豆</span>
+          </div>
+          <div class="plot-harvest">収穫: 7〜8月</div>
+          <div class="plot-cost">¥700（種・苗）</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 畝③ さつまいも (1.0畝 全幅) -->
+    <div class="farm-row">
+      <div class="row-num">畝③<small>1.0畝</small></div>
+      <div class="row-plots">
+        <div class="plot plot-sweet">
+          <span class="badge">★ おじいさんからの苗</span>
+          <div class="plot-emoji">🍠</div>
+          <div class="plot-name">さつまいも</div>
+          <div class="plot-harvest">収穫: 10〜11月</div>
+          <div class="plot-cost cost-free">¥0（無料！）</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 畝④ とうもろこし | しょうが (各0.5畝 均等) -->
+    <div class="farm-row">
+      <div class="row-num">畝④<small>各0.5畝</small></div>
+      <div class="row-plots">
+        <div class="plot plot-corn">
+          <div class="plot-emoji">🌽</div>
+          <div class="plot-name">とうもろこし</div>
+          <div class="plot-harvest">収穫: 7〜8月</div>
+          <div class="plot-cost">¥300（種）</div>
+        </div>
+        <div class="plot plot-ginger">
+          <span class="badge">★ 今すぐ植える！</span>
+          <div class="plot-emoji">🫚</div>
+          <div class="plot-name">しょうが</div>
+          <div class="plot-harvest">収穫: 10〜11月</div>
+          <div class="plot-cost cost-new">¥800〜1,200</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 畝⑤ にんじん・しそ | エダマメ→にんにく (各0.5畝 均等) -->
+    <div class="farm-row">
+      <div class="row-num">畝⑤<small>各0.5畝</small></div>
+      <div class="row-plots">
+        <div class="plot plot-carrot">
+          <div style="font-size:1.8rem; margin: 2px 0;">🥕🍃</div>
+          <div class="plot-name">にんじん・しそ</div>
+          <div class="plot-harvest">収穫: 7〜9月</div>
+          <div class="plot-cost">¥350（種）</div>
+        </div>
+        <div class="plot plot-garlic">
+          <span class="badge">二期作</span>
+          <div class="phases">
+            <div class="phase-block">
+              <div class="phase-season">【夏】5月〜</div>
+              <div class="phase-crop">🫛 エダマメ</div>
+              <div class="phase-meta">収穫: 8月<br>¥200〜300</div>
+            </div>
+            <div class="phase-arrow">▶</div>
+            <div class="phase-block">
+              <div class="phase-season">【秋】10月〜</div>
+              <div class="phase-crop">🧄 にんにく</div>
+              <div class="phase-meta">収穫: 来年6月<br>¥1,000〜3,000</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /farm-wrap -->
+
+  <!-- ═══ Budget ═══ -->
+  <div class="section">
+    <h2>💴 予算サマリー</h2>
+    <table>
+      <thead>
+        <tr><th>作物</th><th>費用</th><th>備考</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>🥔 じゃがいも</td><td>¥600</td><td>種いも約1kg</td></tr>
+        <tr><td>🌿🥦🫘 パクチー・カリフラワー・三度豆</td><td>¥700</td><td>種＋苗代</td></tr>
+        <tr><td>🌽 とうもろこし</td><td>¥300</td><td>種</td></tr>
+        <tr><td>🥕🍃 にんじん・しそ</td><td>¥350</td><td>種</td></tr>
+        <tr class="subtotal"><td>既存 小計</td><td>¥1,950</td><td></td></tr>
+        <tr><td>🍠 さつまいも</td><td class="tg">¥0</td><td>おじいさんから無料！</td></tr>
+        <tr><td>🫚 しょうが</td><td class="tr">¥800〜1,200</td><td>種しょうが600g目安</td></tr>
+        <tr><td>🫛 エダマメ（夏つなぎ）</td><td>¥200〜300</td><td>種1袋</td></tr>
+        <tr><td>🧄 にんにく（秋10月〜）</td><td class="tr">¥1,000〜3,000</td><td>スーパーの国産で代用も可</td></tr>
+        <tr class="subtotal"><td>新規 小計</td><td class="tr">¥2,000〜4,500</td><td></td></tr>
+        <tr class="total"><td>総合計</td><td>¥3,950〜6,450</td><td></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ═══ Calendar ═══ -->
+  <div class="section">
+    <h2>📅 季節カレンダー</h2>
+    <div class="calendar">
+      <div class="cal-row">
+        <div class="cal-month">5月（今）</div>
+        <div>🫚 しょうが植え付け　／　🍠 さつまいも苗植え付け　／　🫛 エダマメ播種</div>
+      </div>
+      <div class="cal-row">
+        <div class="cal-month">6〜7月</div>
+        <div>🥔 じゃがいも収穫　→　畝①を秋作に準備</div>
+      </div>
+      <div class="cal-row">
+        <div class="cal-month">7〜8月</div>
+        <div>🌽 とうもろこし収穫　／　🫘 三度豆収穫ピーク　／　🫛 エダマメ収穫</div>
+      </div>
+      <div class="cal-row">
+        <div class="cal-month">10〜11月</div>
+        <div>🫚 しょうが収穫　／　🍠 さつまいも収穫　／　🧄 にんにく植え付け（畝⑤R）</div>
+      </div>
+      <div class="cal-row">
+        <div class="cal-month">来年6月</div>
+        <div>🧄 にんにく収穫</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ Tips ═══ -->
+  <div class="section">
+    <h2>📝 来年への引き継ぎメモ</h2>
+    <div class="tips">
+      <ul>
+        <li>🧄 <strong>にんにくは10〜11月植え付けが鉄則</strong>。5月は時期外れのため秋まで待つこと</li>
+        <li>🍠 <strong>さつまいもはつる返しを定期的に</strong>行うと根が太る</li>
+        <li>🥔 <strong>じゃがいも収穫後（畝①）</strong>は秋大根・白菜への転換を検討</li>
+        <li>⚠️ <strong>連作障害に注意</strong>：じゃがいも（ナス科）・さつまいも（ヒルガオ科）は同じ場所を連続使用しない</li>
+        <li>💡 <strong>にんにくの節約技</strong>：スーパーの国産にんにく（¥150〜200/玉）を種球代わりに使うと割安</li>
+      </ul>
+    </div>
+  </div>
+
+  <footer>
+    <p>📍 畑: 30㎡ / 5畝　　🗓 記録: 2026年5月6日</p>
+  </footer>
+
+</div>
+</body>
+</html>

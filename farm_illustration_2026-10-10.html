@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5">
+<title>ぽよちゃん農園 秋マップ</title>
+<meta property="og:title" content="🌱 ぽよちゃん農園 秋の畑マップ（10/10）">
+<meta property="og:description" content="畝1〜5の配置と、となり同士の相性判定">
+<style>.home{display:block;text-align:center;font-size:12px;color:#1976d2;margin-top:16px;text-decoration:none;}</style>
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  body{margin:0;padding:12px 16px 24px;font-family:"Hiragino Sans","Yu Gothic",sans-serif;background:#f4f1e8;color:#222;}
+  .wrap{max-width:720px;margin:0 auto;}
+  h1{font-size:19px;margin:4px 0 2px;color:#2d4a2b;text-align:center;}
+  .date{font-size:12px;color:#666;text-align:center;margin-bottom:10px;}
+
+  /* 凡例 */
+  .legend{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;font-size:11px;margin-bottom:10px;}
+  .legend span{padding:3px 8px;border-radius:10px;font-weight:bold;border:1px solid rgba(0,0,0,.12);}
+
+  /* 畑マップ */
+  .field{background:#c9a77c;border-radius:14px;padding:26px 10px 12px;position:relative;box-shadow:0 4px 14px rgba(0,0,0,.15);}
+  .compass{position:absolute;font-size:11px;font-weight:bold;color:#5a3d22;}
+  .compass.n{top:6px;left:50%;transform:translateX(-50%);}
+  .compass.s{bottom:-18px;left:50%;transform:translateX(-50%);}
+  .compass.w{left:2px;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;}
+  .compass.e{right:2px;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;}
+  .beds{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:0 10px;}
+  .bed{display:flex;flex-direction:column;height:480px;}
+  .bed-no{text-align:center;font-size:12px;font-weight:bold;color:#3e2a17;margin-bottom:4px;}
+  .col{flex:1;display:flex;flex-direction:column;border-radius:8px;overflow:visible;background:#8b5a3c;padding:3px;gap:3px;}
+  .seg{position:relative;border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4px 2px;line-height:1.25;}
+  .seg .ic{font-size:20px;}
+  .seg .nm{font-size:11px;font-weight:bold;}
+  .seg .st{font-size:9px;color:#444;}
+  .new{background:#c8e6c9;}
+  .grow{background:#66bb6a;color:#fff;} .grow .st{color:#eaf5ea;}
+  .harvest{background:#ffcc80;}
+  .empty{background:repeating-linear-gradient(45deg,#a47148 0 6px,#966542 6px 12px);color:#fff;} .empty .st{color:#f3e2d0;}
+  .lg-new{background:#c8e6c9;} .lg-grow{background:#66bb6a;color:#fff;} .lg-harvest{background:#ffcc80;} .lg-empty{background:#a47148;color:#fff;}
+
+  /* 相性バッジ（境目に重ねる） */
+  .mk{position:absolute;left:50%;transform:translate(-50%,-50%);z-index:3;font-size:11px;font-weight:bold;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(0,0,0,.3);border:2px solid #fff;}
+  .mk.top{top:-1px;}
+  .mk.mid{top:50%;left:auto;right:-4px;transform:translateY(-50%);}
+  .g2{background:#2e7d32;color:#fff;} .g1{background:#7cb342;color:#fff;} .ng{background:#f57c00;color:#fff;}
+  .sun{position:absolute;bottom:2px;right:2px;font-size:13px;}
+
+  /* カード */
+  .card{background:#fff;border-radius:10px;padding:12px 14px;margin:12px 0;box-shadow:0 2px 6px rgba(0,0,0,.08);}
+  .card h2{font-size:15px;margin:0 0 8px;color:#2d4a2b;}
+  .verdict{font-size:13px;line-height:1.7;background:#e8f5e9;border-radius:8px;padding:8px 10px;margin-bottom:10px;}
+  .pair{display:flex;gap:10px;padding:8px 0;border-top:1px solid #eee;}
+  .pair:first-of-type{border-top:none;}
+  .pair .r{flex:0 0 26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:13px;}
+  .pair .t{font-size:13px;font-weight:bold;margin-bottom:2px;}
+  .pair .d{font-size:12px;color:#555;line-height:1.6;}
+  .warn{border-left:6px solid #f57c00;}
+  table{width:100%;border-collapse:collapse;font-size:12px;}
+  th,td{text-align:left;padding:6px 4px;border-bottom:1px solid #eee;vertical-align:top;}
+  th{color:#666;font-weight:normal;font-size:11px;}
+  td:first-child{white-space:nowrap;font-weight:bold;}
+  ul{margin:0;padding-left:18px;font-size:12px;line-height:1.75;}
+  @media (max-width:420px){
+    .beds{gap:5px;margin:0 8px;}
+    .bed{height:440px;}
+    .seg .ic{font-size:17px;}
+    .seg .nm{font-size:10px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>🌱 ぽよちゃん農園 秋の畑マップ</h1>
+<div class="date">2026年10月10日時点 ／ 畝は西から1〜5番</div>
+
+<div class="legend">
+  <span class="lg-new">🌱 新しく植えた</span>
+  <span class="lg-grow">🌿 生育中</span>
+  <span class="lg-harvest">🧺 そろそろ収穫</span>
+  <span class="lg-empty">⛏ 耕起済み・空き</span>
+</div>
+
+<!-- ========== 畑マップ（上が北） ========== -->
+<div class="field">
+  <span class="compass n">▲ 北</span>
+  <span class="compass s">南</span>
+  <span class="compass w">西</span>
+  <span class="compass e">東</span>
+  <div class="beds">
+
+    <!-- 1番 -->
+    <div class="bed">
+      <div class="bed-no">1番</div>
+      <div class="col">
+        <div class="seg grow" style="flex:1"><span class="ic">🪴</span><span class="nm">里芋</span><span class="st">7月植付</span></div>
+        <div class="seg empty" style="flex:3"><span class="ic">⛏</span><span class="nm">空き</span><span class="st">肥料＋籾殻<br>今日耕起</span></div>
+      </div>
+    </div>
+
+    <!-- 2番 -->
+    <div class="bed">
+      <div class="bed-no">2番</div>
+      <div class="col">
+        <div class="seg new" style="flex:1"><span class="ic">🧄</span><span class="nm">にんにく</span><span class="st">新植</span></div>
+        <div class="seg new" style="flex:1"><span class="mk top g1">○</span><span class="ic">🥬</span><span class="nm">レタス</span><span class="st">新植</span></div>
+        <div class="seg new" style="flex:1"><span class="mk top g2">◎</span><span class="ic">🤍</span><span class="nm">大根</span><span class="st">新植</span></div>
+        <div class="seg grow" style="flex:1"><span class="mk top ng">△</span><span class="ic">🥒</span><span class="nm">きゅうり</span><span class="st">植付1ヶ月</span><span class="sun">☀️</span></div>
+      </div>
+    </div>
+
+    <!-- 3番 -->
+    <div class="bed">
+      <div class="bed-no">3番</div>
+      <div class="col">
+        <div class="seg harvest" style="flex:2"><span class="ic">🫘</span><span class="nm">黒豆</span><span class="st">収穫間近</span></div>
+        <div class="seg new" style="flex:2"><span class="mk top ng">△</span><span class="ic">🧅</span><span class="nm">たまねぎ<br>＋大根</span><span class="st">新植</span></div>
+      </div>
+    </div>
+
+    <!-- 4番 -->
+    <div class="bed">
+      <div class="bed-no">4番</div>
+      <div class="col">
+        <div class="seg empty" style="flex:1"><span class="ic">⛏</span><span class="nm">空き</span><span class="st">さつまいも跡<br>牛糞＋籾殻<br>今日耕起</span></div>
+      </div>
+    </div>
+
+    <!-- 5番 -->
+    <div class="bed">
+      <div class="bed-no">5番</div>
+      <div class="col">
+        <div class="seg harvest" style="flex:2"><span class="ic">🫚</span><span class="nm">生姜</span><span class="st">収穫適期</span></div>
+        <div class="seg grow" style="flex:2"><span class="mk top g1">○</span><span class="mk mid g2">◎</span><span class="ic">🍆🥜</span><span class="nm">なす<br>＋落花生</span><span class="st">共存中</span></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+<div style="height:14px"></div>
+
+<!-- ========== 相性判定 ========== -->
+<div class="card">
+  <h2>🤝 相性判定</h2>
+  <div class="verdict">
+    <b>総合：良好です。</b>背の高い里芋・黒豆を北側に置けているのが特に◎。<br>
+    気をつけるのは <b>①きゅうりの日陰</b> と <b>②たまねぎ×黒豆</b> の2点だけです。
+  </div>
+
+  <div class="pair"><div class="r g2">◎</div><div>
+    <div class="t">なす × 落花生（5番）</div>
+    <div class="d">定番の好相性。落花生が地面を覆って乾燥・泥はねを防ぎ、根粒菌で窒素も補ってくれます。</div>
+  </div></div>
+
+  <div class="pair"><div class="r g2">◎</div><div>
+    <div class="t">大根 × レタス（2番）</div>
+    <div class="d">キク科のレタスの香りを嫌って、大根につくモンシロチョウ・コナガが寄りにくくなります。</div>
+  </div></div>
+
+  <div class="pair"><div class="r g1">○</div><div>
+    <div class="t">にんにく × レタス・大根（2番）</div>
+    <div class="d">ネギ類の香りで虫よけ効果あり。問題なし。</div>
+  </div></div>
+
+  <div class="pair"><div class="r g1">○</div><div>
+    <div class="t">たまねぎ × 大根（3番南）</div>
+    <div class="d">問題なし。大根が先に収穫（12〜1月）なので、抜いた後はたまねぎが場所を広く使えます。</div>
+  </div></div>
+
+  <div class="pair"><div class="r g1">○</div><div>
+    <div class="t">生姜 × なす（5番）</div>
+    <div class="d">生姜は半日陰が好きなので、南側のなすの陰はむしろ好都合です。</div>
+  </div></div>
+
+  <div class="pair"><div class="r g1">○</div><div>
+    <div class="t">里芋・黒豆が北側（1番・3番）</div>
+    <div class="d">畝が南北に走っているので、背の高い作物は北に置くのが正解。他の作物に影を落としません。</div>
+  </div></div>
+
+  <div class="pair warn"><div class="r ng">△</div><div>
+    <div class="t">① きゅうりの日陰（2番南端）</div>
+    <div class="d">南端のきゅうりが支柱で高くなると、北側の大根・レタス・にんにくに影を落とします。秋は太陽が低く影が長いので影響が出やすい時期です。気温が下がって実付きが落ちたら（10月下旬目安）早めに撤去すると、後ろの苗がぐっと育ちます。</div>
+  </div></div>
+
+  <div class="pair warn"><div class="r ng">△</div><div>
+    <div class="t">② たまねぎ × 黒豆（3番）</div>
+    <div class="d">ネギ類とマメ科は相性が悪い組み合わせ（ネギ類の根の抗菌作用が、豆の根粒菌の働きを弱める）。ただ黒豆はもうすぐ収穫なので同居期間は短く、実害は小さいです。境目は30cmほどあけ、来年この場所に豆を植えるのは避けましょう。</div>
+  </div></div>
+</div>
+
+<!-- ========== 空き区画 ========== -->
+<div class="card">
+  <h2>⛏ 空いている場所（1番南側・4番）</h2>
+  <ul>
+    <li><b>2〜3週間寝かせてから植える</b>のが安全。未熟な牛糞は根を傷めることがあり、籾殻は分解の途中で土の窒素を一時的に使います。</li>
+    <li>籾殻は前回話した「硬い土」対策に効きます。土の隙間が増えて団粒化が進みます。</li>
+    <li>11月上旬に植えられる候補：<b>えんどう（スナップ・絹さや）</b>、<b>そら豆</b>、<b>たまねぎ苗の追加</b>（11月に出回る）。<br>※豆類を4番に植える場合、西隣3番のたまねぎとは通路をはさむので問題なし。</li>
+    <li>葉物（小松菜・春菊）なら今月中のまきでまだ間に合います。ほうれん草は酸性土が苦手なので苦土石灰を忘れずに。</li>
+  </ul>
+</div>
+
+<!-- ========== 収穫カレンダー ========== -->
+<div class="card">
+  <h2>🧺 これからの収穫目安</h2>
+  <table>
+    <tr><th>作物</th><th>目安</th></tr>
+    <tr><td>🫚 生姜（5番）</td><td>今が適期。霜が降りる前（11月上旬まで）に</td></tr>
+    <tr><td>🥜 落花生（5番）</td><td>10月中旬。試し掘りで殻の網目がくっきりならOK。なすの根を傷めないよう丁寧に</td></tr>
+    <tr><td>🫘 黒豆（3番）</td><td>枝豆なら10月中旬、乾燥豆なら11月下旬〜</td></tr>
+    <tr><td>🍆 なす（5番）</td><td>秋なすは10月いっぱい</td></tr>
+    <tr><td>🥒 きゅうり（2番）</td><td>10月下旬で終了目安</td></tr>
+    <tr><td>🪴 里芋（1番）</td><td>葉が黄色くなったら。霜の前（11月中）に</td></tr>
+    <tr><td>🤍 大根（2・3番）</td><td>12〜1月</td></tr>
+    <tr><td>🧄🧅 にんにく・たまねぎ</td><td>来年5〜6月</td></tr>
+  </table>
+</div>
+
+<!-- ========== 来年メモ ========== -->
+<div class="card">
+  <h2>📝 来年への連作メモ</h2>
+  <ul>
+    <li>5番南（なす）＝ナス科 → 来年ナス科（なす・トマト・じゃがいも）は避ける</li>
+    <li>2番南（きゅうり）＝ウリ科 → 来年ウリ科は避ける</li>
+    <li>3番北（黒豆）＝マメ科 → 来年は葉物・ナス科向きの肥えた土に</li>
+  </ul>
+</div>
+
+<a class="home" href="./">← ぽよちゃん農園トップ（過去のマップ）</a>
+
+</div>
+</body>
+</html>

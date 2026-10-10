@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>ぽよちゃん農園 2026-05-17</title>
+<style>
+  body{margin:0;padding:20px;font-family:"Hiragino Sans","Yu Gothic",sans-serif;background:#f4f1e8;text-align:center;}
+  h1{color:#2d4a2b;margin:0 0 4px;}
+  .date{color:#666;font-size:13px;margin-bottom:14px;}
+  svg{max-width:100%;height:auto;background:#fff;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,0.15);}
+  .note{max-width:1200px;margin:14px auto 0;font-size:13px;color:#555;text-align:left;background:rgba(255,255,255,0.7);padding:10px 14px;border-radius:8px;line-height:1.7;}
+</style>
+</head>
+<body>
+
+<h1>🌱 ぽよちゃん農園（30㎡ / 5畝 川の字）</h1>
+<div class="date">2026年5月17日</div>
+
+<!--
+  レイアウト:
+    左 (x=0〜80)    : 畝番号
+    中 (x=80〜780)  : 畝＋作物イラスト
+    右 (x=790〜1200): 作物ラベルパネル
+-->
+<svg viewBox="0 0 1200 680" xmlns="http://www.w3.org/2000/svg">
+
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#87CEEB"/>
+      <stop offset="100%" stop-color="#E0F4F8"/>
+    </linearGradient>
+    <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#A0826D"/>
+      <stop offset="100%" stop-color="#6B4423"/>
+    </linearGradient>
+    <linearGradient id="ridge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8B5A3C"/>
+      <stop offset="50%" stop-color="#6B4226"/>
+      <stop offset="100%" stop-color="#4a2f17"/>
+    </linearGradient>
+    <radialGradient id="sunG">
+      <stop offset="0%" stop-color="#FFF59D"/>
+      <stop offset="60%" stop-color="#FDD835"/>
+      <stop offset="100%" stop-color="#FBC02D"/>
+    </radialGradient>
+    <!-- ラベルパネル背景 -->
+    <linearGradient id="panel" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="rgba(255,255,255,0.0)"/>
+      <stop offset="20%" stop-color="rgba(255,255,255,0.92)"/>
+      <stop offset="100%" stop-color="rgba(255,255,255,0.98)"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 空 -->
+  <rect x="0" y="0" width="1200" height="140" fill="url(#sky)"/>
+  <!-- 太陽 -->
+  <circle cx="1100" cy="70" r="38" fill="url(#sunG)"/>
+  <g stroke="#FDD835" stroke-width="2.5" stroke-linecap="round">
+    <line x1="1100" y1="20" x2="1100" y2="6"/>
+    <line x1="1100" y1="134" x2="1100" y2="120"/>
+    <line x1="1046" y1="70" x2="1032" y2="70"/>
+    <line x1="1168" y1="70" x2="1154" y2="70"/>
+    <line x1="1062" y1="32" x2="1052" y2="22"/>
+    <line x1="1138" y1="32" x2="1148" y2="22"/>
+  </g>
+  <!-- 雲 -->
+  <g fill="#fff" opacity="0.9">
+    <ellipse cx="180" cy="60" rx="48" ry="16"/>
+    <ellipse cx="210" cy="52" rx="34" ry="14"/>
+    <ellipse cx="600" cy="40" rx="40" ry="14"/>
+    <ellipse cx="900" cy="50" rx="36" ry="13"/>
+  </g>
+  <!-- 遠景 -->
+  <polygon points="0,140 220,90 440,135 660,95 880,130 1100,100 1200,120 1200,140 0,140" fill="#9CC4A8" opacity="0.7"/>
+
+  <!-- 地面 -->
+  <rect x="0" y="140" width="1200" height="540" fill="url(#ground)"/>
+
+  <!-- 畑外周 -->
+  <rect x="40" y="160" width="740" height="500" fill="none" stroke="#3d2817" stroke-width="3" stroke-dasharray="6 4" opacity="0.5"/>
+
+  <!-- ラベルパネル背景（右） -->
+  <rect x="790" y="160" width="400" height="500" fill="url(#panel)" rx="8"/>
+
+  <!--
+    畝座標:
+    各畝 cx=420, rx=350 (x=70〜770)
+    畝① y=210  畝② y=300  畝③ y=390  畝④ y=480  畝⑤ y=570
+  -->
+
+  <!-- ===== 畝① じゃがいも (1.0畝) ===== -->
+  <g>
+    <ellipse cx="420" cy="210" rx="350" ry="22" fill="url(#ridge)" stroke="#3d2817" stroke-width="2"/>
+    <line x1="70" y1="210" x2="770" y2="210" stroke="#3d2817" stroke-width="1" opacity="0.4"/>
+    <g fill="#4a7c4e" stroke="#2d5a2d" stroke-width="1">
+      <ellipse cx="110" cy="198" rx="18" ry="11"/>
+      <ellipse cx="150" cy="195" rx="20" ry="12"/>
+      <ellipse cx="190" cy="198" rx="18" ry="11"/>
+      <ellipse cx="230" cy="194" rx="20" ry="12"/>
+      <ellipse cx="270" cy="197" rx="18" ry="11"/>
+      <ellipse cx="310" cy="194" rx="20" ry="12"/>
+      <ellipse cx="350" cy="197" rx="18" ry="11"/>
+      <ellipse cx="390" cy="194" rx="20" ry="12"/>
+      <ellipse cx="430" cy="197" rx="18" ry="11"/>
+      <ellipse cx="470" cy="194" rx="20" ry="12"/>
+      <ellipse cx="510" cy="197" rx="18" ry="11"/>
+      <ellipse cx="550" cy="194" rx="20" ry="12"/>
+      <ellipse cx="590" cy="197" rx="18" ry="11"/>
+      <ellipse cx="630" cy="194" rx="20" ry="12"/>
+      <ellipse cx="670" cy="197" rx="18" ry="11"/>
+      <ellipse cx="710" cy="194" rx="20" ry="12"/>
+    </g>
+    <text x="35" y="216" text-anchor="middle" font-size="14" fill="#fff" font-weight="bold">畝①</text>
+    <text x="35" y="232" text-anchor="middle" font-size="9" fill="#ffeaa7">1.0</text>
+
+    <!-- 右ラベル -->
+    <text x="810" y="195" font-size="18" font-weight="bold" fill="#2d4a2b">🥔 じゃがいも</text>
+    <text x="810" y="215" font-size="12" fill="#666">1.0畝（全幅）</text>
+    <text x="810" y="232" font-size="11" fill="#2d4a2b">● 生育中　収穫 6〜7月</text>
+  </g>
+
+  <!-- ===== 畝② パクチー・カリフラワー・三度豆 (1.0畝 混植) ===== -->
+  <g>
+    <ellipse cx="420" cy="300" rx="350" ry="22" fill="url(#ridge)" stroke="#3d2817" stroke-width="2"/>
+    <line x1="70" y1="300" x2="770" y2="300" stroke="#3d2817" stroke-width="1" opacity="0.4"/>
+
+    <!-- 左 1/3: パクチー -->
+    <g fill="#7cb342">
+      <circle cx="120" cy="290" r="6"/>
+      <circle cx="135" cy="286" r="7"/>
+      <circle cx="150" cy="290" r="6"/>
+      <circle cx="180" cy="288" r="7"/>
+      <circle cx="200" cy="292" r="6"/>
+      <circle cx="225" cy="288" r="7"/>
+      <circle cx="250" cy="290" r="6"/>
+      <circle cx="275" cy="286" r="7"/>
+    </g>
+    <!-- 中 1/3: カリフラワー -->
+    <g>
+      <ellipse cx="340" cy="292" rx="18" ry="10" fill="#558b2f"/>
+      <circle cx="340" cy="288" r="11" fill="#fafafa" stroke="#bbb" stroke-width="1"/>
+      <ellipse cx="420" cy="292" rx="18" ry="10" fill="#558b2f"/>
+      <circle cx="420" cy="288" r="11" fill="#fafafa" stroke="#bbb" stroke-width="1"/>
+      <ellipse cx="500" cy="292" rx="18" ry="10" fill="#558b2f"/>
+      <circle cx="500" cy="288" r="11" fill="#fafafa" stroke="#bbb" stroke-width="1"/>
+    </g>
+    <!-- 右 1/3: 三度豆 -->
+    <g stroke="#388e3c" stroke-width="2" fill="none">
+      <path d="M580,298 Q585,282 590,292 Q595,278 600,290"/>
+      <path d="M620,298 Q625,280 630,292"/>
+      <path d="M660,298 Q665,282 670,292 Q675,278 680,290"/>
+      <path d="M700,298 Q705,280 710,292"/>
+    </g>
+    <g fill="#66bb6a">
+      <ellipse cx="590" cy="288" rx="3" ry="1.5"/>
+      <ellipse cx="630" cy="288" rx="3" ry="1.5"/>
+      <ellipse cx="670" cy="288" rx="3" ry="1.5"/>
+      <ellipse cx="710" cy="288" rx="3" ry="1.5"/>
+    </g>
+
+    <!-- 区分けの薄い縦線（混植エリア境界） -->
+    <line x1="300" y1="280" x2="300" y2="320" stroke="#fff" stroke-width="1" stroke-dasharray="2 3" opacity="0.5"/>
+    <line x1="540" y1="280" x2="540" y2="320" stroke="#fff" stroke-width="1" stroke-dasharray="2 3" opacity="0.5"/>
+
+    <!-- 畝の上に小ラベル -->
+    <text x="190" y="270" text-anchor="middle" font-size="11" fill="#fff" font-weight="bold" style="paint-order:stroke;stroke:#3d2817;stroke-width:3">🌿 パクチー</text>
+    <text x="420" y="270" text-anchor="middle" font-size="11" fill="#fff" font-weight="bold" style="paint-order:stroke;stroke:#3d2817;stroke-width:3">🥦 カリフラワー</text>
+    <text x="645" y="270" text-anchor="middle" font-size="11" fill="#fff" font-weight="bold" style="paint-order:stroke;stroke:#3d2817;stroke-width:3">🫘 三度豆</text>
+
+    <text x="35" y="306" text-anchor="middle" font-size="14" fill="#fff" font-weight="bold">畝②</text>
+    <text x="35" y="322" text-anchor="middle" font-size="9" fill="#ffeaa7">1.0</text>
+
+    <!-- 右ラベル -->
+    <text x="810" y="285" font-size="18" font-weight="bold" fill="#2d4a2b">🌿🥦🫘 3種混植</text>
+    <text x="810" y="305" font-size="12" fill="#666">1.0畝（全幅）</text>
+    <text x="810" y="322" font-size="11" fill="#2d4a2b">パクチー・カリフラワー・三度豆</text>
+    <text x="810" y="337" font-size="11" fill="#2d4a2b">● 生育中　収穫 7〜8月</text>
+  </g>
+
+  <!-- ===== 畝③ さつまいも (1.0畝) ===== -->
+  <g>
+    <ellipse cx="420" cy="390" rx="350" ry="22" fill="url(#ridge)" stroke="#3d2817" stroke-width="2"/>
+    <line x1="70" y1="390" x2="770" y2="390" stroke="#3d2817" stroke-width="1" opacity="0.4"/>
+
+    <g stroke="#558b2f" stroke-width="2" fill="none">
+      <path d="M110,385 Q120,378 130,385"/>
+      <path d="M180,388 Q190,380 200,388"/>
+      <path d="M250,386 Q260,379 270,386"/>
+      <path d="M320,388 Q330,380 340,388"/>
+      <path d="M390,386 Q400,379 410,386"/>
+      <path d="M460,388 Q470,380 480,388"/>
+      <path d="M530,386 Q540,379 550,386"/>
+      <path d="M600,388 Q610,380 620,388"/>
+      <path d="M670,386 Q680,379 690,386"/>
+      <path d="M720,388 Q730,380 740,388"/>
+    </g>
+    <g fill="#7cb342">
+      <path d="M120,380 q-4,-6 0,-10 q4,-2 6,2 q2,4 -1,8 z"/>
+      <path d="M190,382 q-4,-6 0,-10 q4,-2 6,2 q2,4 -1,8 z"/>
+      <path d="M260,380 q-4,-6 0,-10 q4,-2 6,2 q2,4 -1,8 z"/>
+      <path d="M330,382 q-4,-6 0,-10 q4,-2 6,2 q2,4 -1,8 z"/>
+      <path d="M400,380 q-4,-6 0,-10 q4,-2 6,2 q2,4 -1,8 z"/>
+      <path d="M470,382 q-4,-6 0,-10 q4,-2 6,2 q2,4 -1,8 z"/>
+      <path d="M540,380 q-4,-6 0,-10 q4,-2 6,2 q2,4 -1,8 z"/>
+      <path d="M610,382 q-4,-6 0,-10 q4,-2 6,2 q2,4 -1,8 z"/>
+      <path d="M680,380 q-4,-6 0,-10 q4,-2 6,2 q2,4 -1,8 z"/>
+      <path d="M730,382 q-4,-6 0,-10 q4,-2 6,2 q2,4 -1,8 z"/>
+    </g>
+
+    <text x="35" y="396" text-anchor="middle" font-size="14" fill="#fff" font-weight="bold">畝③</text>
+    <text x="35" y="412" text-anchor="middle" font-size="9" fill="#ffeaa7">1.0</text>
+
+    <!-- 右ラベル -->
+    <text x="810" y="375" font-size="18" font-weight="bold" fill="#2d4a2b">🍠 さつまいも</text>
+    <text x="810" y="395" font-size="12" fill="#666">1.0畝（全幅）</text>
+    <text x="810" y="412" font-size="11" fill="#2d4a2b">● 植付直後（無料苗）</text>
+    <text x="810" y="427" font-size="11" fill="#2d4a2b">  収穫 10〜11月</text>
+  </g>
+
+  <!-- ===== 畝④ とうもろこし(0.5) | しょうが(0.5) ===== -->
+  <g>
+    <ellipse cx="420" cy="480" rx="350" ry="22" fill="url(#ridge)" stroke="#3d2817" stroke-width="2"/>
+    <line x1="70" y1="480" x2="770" y2="480" stroke="#3d2817" stroke-width="1" opacity="0.4"/>
+    <line x1="420" y1="455" x2="420" y2="505" stroke="#fff" stroke-width="2" stroke-dasharray="4 3" opacity="0.7"/>
+
+    <!-- 左0.5: とうもろこし -->
+    <g stroke="#7cb342" stroke-width="5" stroke-linecap="round">
+      <line x1="120" y1="478" x2="120" y2="440"/>
+      <line x1="170" y1="478" x2="170" y2="432"/>
+      <line x1="220" y1="478" x2="220" y2="428"/>
+      <line x1="270" y1="478" x2="270" y2="435"/>
+      <line x1="320" y1="478" x2="320" y2="440"/>
+      <line x1="370" y1="478" x2="370" y2="434"/>
+    </g>
+    <g fill="#8bc34a">
+      <path d="M120,450 q-18,-6 -24,-2 q12,8 24,4 z"/><path d="M120,450 q18,-6 24,-2 q-12,8 -24,4 z"/>
+      <path d="M170,442 q-20,-6 -26,-2 q14,8 26,4 z"/><path d="M170,442 q20,-6 26,-2 q-14,8 -26,4 z"/>
+      <path d="M220,438 q-22,-8 -28,-2 q16,10 28,6 z"/><path d="M220,438 q22,-8 28,-2 q-16,10 -28,6 z"/>
+      <path d="M270,445 q-20,-6 -26,-2 q14,8 26,4 z"/><path d="M270,445 q20,-6 26,-2 q-14,8 -26,4 z"/>
+      <path d="M320,450 q-18,-6 -24,-2 q12,8 24,4 z"/><path d="M320,450 q18,-6 24,-2 q-12,8 -24,4 z"/>
+      <path d="M370,444 q-20,-6 -26,-2 q14,8 26,4 z"/><path d="M370,444 q20,-6 26,-2 q-14,8 -26,4 z"/>
+    </g>
+
+    <!-- 右0.5: しょうが（発芽待ち） -->
+    <g fill="#9ccc65">
+      <path d="M480,478 q-3,-10 0,-14 q3,4 0,14 z"/>
+      <path d="M540,478 q-3,-12 0,-16 q3,4 0,16 z"/>
+      <path d="M600,478 q-3,-10 0,-14 q3,4 0,14 z"/>
+      <path d="M660,478 q-3,-12 0,-16 q3,4 0,16 z"/>
+      <path d="M720,478 q-3,-10 0,-14 q3,4 0,14 z"/>
+    </g>
+    <g fill="#3d2817" opacity="0.5">
+      <circle cx="500" cy="482" r="1.5"/>
+      <circle cx="560" cy="483" r="1.5"/>
+      <circle cx="620" cy="481" r="1.5"/>
+      <circle cx="680" cy="483" r="1.5"/>
+    </g>
+
+    <!-- 畝の上に小ラベル -->
+    <text x="245" y="418" text-anchor="middle" font-size="11" fill="#fff" font-weight="bold" style="paint-order:stroke;stroke:#3d2817;stroke-width:3">🌽 とうもろこし</text>
+    <text x="595" y="450" text-anchor="middle" font-size="11" fill="#fff" font-weight="bold" style="paint-order:stroke;stroke:#3d2817;stroke-width:3">🫚 しょうが</text>
+
+    <text x="35" y="486" text-anchor="middle" font-size="14" fill="#fff" font-weight="bold">畝④</text>
+    <text x="35" y="500" text-anchor="middle" font-size="8" fill="#ffeaa7">0.5+0.5</text>
+
+    <!-- 右ラベル -->
+    <text x="810" y="465" font-size="16" font-weight="bold" fill="#2d4a2b">🌽 とうもろこし (0.5)</text>
+    <text x="810" y="482" font-size="11" fill="#2d4a2b">● 膝丈　収穫 7〜8月</text>
+    <text x="810" y="505" font-size="16" font-weight="bold" fill="#2d4a2b">🫚 しょうが (0.5)</text>
+    <text x="810" y="522" font-size="11" fill="#2d4a2b">● 発芽待ち　収穫 10〜11月</text>
+  </g>
+
+  <!-- ===== 畝⑤ にんじん・しそ(0.5) | エダマメ→秋にんにく(0.5) ===== -->
+  <g>
+    <ellipse cx="420" cy="570" rx="350" ry="22" fill="url(#ridge)" stroke="#3d2817" stroke-width="2"/>
+    <line x1="70" y1="570" x2="770" y2="570" stroke="#3d2817" stroke-width="1" opacity="0.4"/>
+    <line x1="420" y1="545" x2="420" y2="595" stroke="#fff" stroke-width="2" stroke-dasharray="4 3" opacity="0.7"/>
+
+    <!-- 左0.5: にんじん + しそ -->
+    <g stroke="#558b2f" stroke-width="1.2" fill="none">
+      <path d="M110,570 q0,-18 -4,-26 M110,570 q0,-18 4,-26 M106,550 q-3,-3 -6,-1 M114,550 q3,-3 6,-1"/>
+      <path d="M150,570 q0,-20 -4,-28 M150,570 q0,-20 4,-28 M146,548 q-3,-3 -6,-1 M154,548 q3,-3 6,-1"/>
+      <path d="M190,570 q0,-18 -4,-26 M190,570 q0,-18 4,-26 M186,550 q-3,-3 -6,-1 M194,550 q3,-3 6,-1"/>
+    </g>
+    <g fill="#ff7043">
+      <polygon points="107,568 113,568 110,576"/>
+      <polygon points="147,568 153,568 150,576"/>
+      <polygon points="187,568 193,568 190,576"/>
+    </g>
+    <!-- しそ -->
+    <g fill="#6d4c41">
+      <ellipse cx="260" cy="562" rx="14" ry="9"/>
+      <ellipse cx="305" cy="560" rx="16" ry="10"/>
+      <ellipse cx="355" cy="562" rx="14" ry="9"/>
+    </g>
+    <g fill="#5d3a31" opacity="0.4">
+      <ellipse cx="260" cy="559" rx="6" ry="3"/>
+      <ellipse cx="305" cy="557" rx="7" ry="4"/>
+      <ellipse cx="355" cy="559" rx="6" ry="3"/>
+    </g>
+
+    <!-- 右0.5: エダマメ（双葉） -->
+    <g fill="#aed581">
+      <ellipse cx="475" cy="565" rx="5" ry="3.5" transform="rotate(-30 475 565)"/>
+      <ellipse cx="480" cy="565" rx="5" ry="3.5" transform="rotate(30 480 565)"/>
+      <ellipse cx="525" cy="563" rx="5" ry="3.5" transform="rotate(-30 525 563)"/>
+      <ellipse cx="530" cy="563" rx="5" ry="3.5" transform="rotate(30 530 563)"/>
+      <ellipse cx="575" cy="565" rx="5" ry="3.5" transform="rotate(-30 575 565)"/>
+      <ellipse cx="580" cy="565" rx="5" ry="3.5" transform="rotate(30 580 565)"/>
+      <ellipse cx="625" cy="563" rx="5" ry="3.5" transform="rotate(-30 625 563)"/>
+      <ellipse cx="630" cy="563" rx="5" ry="3.5" transform="rotate(30 630 563)"/>
+      <ellipse cx="675" cy="565" rx="5" ry="3.5" transform="rotate(-30 675 565)"/>
+      <ellipse cx="680" cy="565" rx="5" ry="3.5" transform="rotate(30 680 565)"/>
+      <ellipse cx="725" cy="563" rx="5" ry="3.5" transform="rotate(-30 725 563)"/>
+      <ellipse cx="730" cy="563" rx="5" ry="3.5" transform="rotate(30 730 563)"/>
+    </g>
+    <g stroke="#7cb342" stroke-width="1.2">
+      <line x1="477" y1="565" x2="477" y2="572"/>
+      <line x1="527" y1="563" x2="527" y2="570"/>
+      <line x1="577" y1="565" x2="577" y2="572"/>
+      <line x1="627" y1="563" x2="627" y2="570"/>
+      <line x1="677" y1="565" x2="677" y2="572"/>
+      <line x1="727" y1="563" x2="727" y2="570"/>
+    </g>
+
+    <!-- 畝の上に小ラベル -->
+    <text x="150" y="540" text-anchor="middle" font-size="11" fill="#fff" font-weight="bold" style="paint-order:stroke;stroke:#3d2817;stroke-width:3">🥕 にんじん</text>
+    <text x="307" y="540" text-anchor="middle" font-size="11" fill="#fff" font-weight="bold" style="paint-order:stroke;stroke:#3d2817;stroke-width:3">🌿 しそ</text>
+    <text x="600" y="540" text-anchor="middle" font-size="11" fill="#fff" font-weight="bold" style="paint-order:stroke;stroke:#3d2817;stroke-width:3">🫛 エダマメ</text>
+
+    <text x="35" y="576" text-anchor="middle" font-size="14" fill="#fff" font-weight="bold">畝⑤</text>
+    <text x="35" y="590" text-anchor="middle" font-size="8" fill="#ffeaa7">0.5+0.5</text>
+
+    <!-- 右ラベル -->
+    <text x="810" y="555" font-size="16" font-weight="bold" fill="#2d4a2b">🥕 にんじん・🌿 しそ (0.5)</text>
+    <text x="810" y="572" font-size="11" fill="#2d4a2b">● 本葉展開　収穫 7〜9月</text>
+    <text x="810" y="595" font-size="16" font-weight="bold" fill="#2d4a2b">🫛 エダマメ → 🧄 にんにく</text>
+    <text x="810" y="612" font-size="12" fill="#666">0.5畝（二期作）</text>
+    <text x="810" y="628" font-size="11" fill="#2d4a2b">● 発芽〜双葉　収穫 8月</text>
+    <text x="810" y="644" font-size="11" fill="#2d4a2b">→ 10月にんにく植付、来年6月収穫</text>
+  </g>
+
+  <!-- 蝶々 -->
+  <g transform="translate(820,100)">
+    <ellipse cx="0" cy="0" rx="7" ry="5" fill="#ff8a80" opacity="0.9"/>
+    <ellipse cx="12" cy="0" rx="7" ry="5" fill="#ff8a80" opacity="0.9"/>
+    <line x1="6" y1="-3" x2="6" y2="5" stroke="#333" stroke-width="1.2"/>
+  </g>
+  <g transform="translate(500,80)">
+    <ellipse cx="0" cy="0" rx="5" ry="3.5" fill="#fff59d" opacity="0.9"/>
+    <ellipse cx="9" cy="0" rx="5" ry="3.5" fill="#fff59d" opacity="0.9"/>
+    <line x1="4.5" y1="-2.5" x2="4.5" y2="3.5" stroke="#333" stroke-width="1"/>
+  </g>
+
+</svg>
+
+<div class="note">
+  <strong>畑の構成（30㎡ / 5本の畝を川の字に配置）</strong><br>
+  畝①〜③は全幅1.0畝で1作物。畝④・⑤は中央で半分に分割（白い点線が分割位置）。<br>
+  <strong>5/17時点</strong>：畝①②③のうち①②は生育中、③さつまいも苗は植付直後。畝④右しょうが・畝⑤右エダマメは今月播種/植付したばかり。
+</div>
+
+</body>
+</html>
