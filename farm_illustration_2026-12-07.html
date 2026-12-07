@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5">
+<title>ぽよちゃん農園 12月マップ</title>
+<meta property="og:title" content="🌱 ぽよちゃん農園 12月の畑マップ（12/7）">
+<meta property="og:description" content="写真から起こした今の畑の様子と、これからの作業">
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  body{margin:0;padding:12px 16px 24px;font-family:"Hiragino Sans","Yu Gothic",sans-serif;background:#f4f1e8;color:#222;}
+  .wrap{max-width:720px;margin:0 auto;}
+  h1{font-size:19px;margin:4px 0 2px;color:#2d4a2b;text-align:center;}
+  .date{font-size:12px;color:#666;text-align:center;margin-bottom:10px;}
+
+  .legend{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;font-size:11px;margin-bottom:10px;}
+  .legend span{padding:3px 8px;border-radius:10px;font-weight:bold;border:1px solid rgba(0,0,0,.12);}
+
+  .field{background:#c9a77c;border-radius:14px;padding:26px 10px 12px;position:relative;box-shadow:0 4px 14px rgba(0,0,0,.15);}
+  .compass{position:absolute;font-size:11px;font-weight:bold;color:#5a3d22;}
+  .compass.n{top:6px;left:50%;transform:translateX(-50%);}
+  .compass.s{bottom:-18px;left:50%;transform:translateX(-50%);}
+  .compass.w{left:2px;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;}
+  .compass.e{right:2px;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;}
+  .beds{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:0 10px;}
+  .bed{display:flex;flex-direction:column;height:480px;}
+  .bed-no{text-align:center;font-size:12px;font-weight:bold;color:#3e2a17;margin-bottom:4px;}
+  .col{flex:1;display:flex;flex-direction:column;border-radius:8px;background:#8b5a3c;padding:3px;gap:3px;}
+  .seg{position:relative;border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4px 2px;line-height:1.25;}
+  .seg .ic{font-size:20px;}
+  .seg .nm{font-size:11px;font-weight:bold;}
+  .seg .st{font-size:9px;color:#444;}
+  .new{background:#c8e6c9;}
+  .grow{background:#66bb6a;color:#fff;} .grow .st{color:#eaf5ea;}
+  .harvest{background:#ffcc80;}
+  .done{background:#d7ccc8;color:#5d4037;} .done .st{color:#6d4c41;}
+  .mulch{background:#2f2f2f;color:#fff;border-left:4px solid #5fae4e;} .mulch .st{color:#ddd;}
+  .q{outline:2px dashed #e53935;outline-offset:-2px;}
+  .qb{position:absolute;top:3px;right:3px;background:#e53935;color:#fff;font-size:9px;font-weight:bold;border-radius:8px;padding:0 5px;}
+  .lg-new{background:#c8e6c9;} .lg-grow{background:#66bb6a;color:#fff;} .lg-harvest{background:#ffcc80;} .lg-done{background:#d7ccc8;} .lg-mulch{background:#2f2f2f;color:#fff;} .lg-q{background:#fff;color:#e53935;border:2px dashed #e53935 !important;}
+
+  .card{background:#fff;border-radius:10px;padding:12px 14px;margin:12px 0;box-shadow:0 2px 6px rgba(0,0,0,.08);}
+  .card h2{font-size:15px;margin:0 0 8px;color:#2d4a2b;}
+  .card.ask{border-left:6px solid #e53935;}
+  .verdict{font-size:13px;line-height:1.7;background:#e8f5e9;border-radius:8px;padding:8px 10px;margin-bottom:10px;}
+  .pair{display:flex;gap:10px;padding:8px 0;border-top:1px solid #eee;}
+  .pair:first-of-type{border-top:none;}
+  .pair .r{flex:0 0 26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:13px;}
+  .pair .t{font-size:13px;font-weight:bold;margin-bottom:2px;}
+  .pair .d{font-size:12px;color:#555;line-height:1.6;}
+  .g2{background:#2e7d32;color:#fff;} .g1{background:#7cb342;color:#fff;} .ng{background:#f57c00;color:#fff;}
+  table{width:100%;border-collapse:collapse;font-size:12px;}
+  th,td{text-align:left;padding:6px 4px;border-bottom:1px solid #eee;vertical-align:top;}
+  th{color:#666;font-weight:normal;font-size:11px;}
+  td:first-child{white-space:nowrap;font-weight:bold;}
+  ul,ol{margin:0;padding-left:18px;font-size:12px;line-height:1.75;}
+  .home{display:block;text-align:center;font-size:12px;color:#1976d2;margin-top:16px;text-decoration:none;}
+  @media (max-width:420px){
+    .beds{gap:5px;margin:0 8px;}
+    .bed{height:440px;}
+    .seg .ic{font-size:17px;}
+    .seg .nm{font-size:10px;}
+  }
+  .empty{background:repeating-linear-gradient(45deg,#a47148 0 6px,#966542 6px 12px);color:#fff;} .empty .st{color:#f3e2d0;}
+  .lg-empty{background:#a47148;color:#fff;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>🌱 ぽよちゃん農園 12月の畑マップ</h1>
+<div class="date">2026年12月7日 写真から作成 ／ 畝は西から1〜5番</div>
+
+<div class="legend">
+  <span class="lg-new">🌱 新しく植えた・芽が出た</span>
+  <span class="lg-grow">🌿 生育中</span>
+  <span class="lg-harvest">🧺 収穫どき</span>
+  <span class="lg-mulch">⬛ 黒マルチ</span>
+  <span class="lg-empty">🟫 空き</span>
+  <span class="lg-done">🪦 終わりかけ</span>
+  <span class="lg-q">？ 写真からの推測</span>
+</div>
+
+<!-- 畑マップ（上が北） -->
+<div class="field">
+  <span class="compass n">▲ 北</span><span class="compass s">南</span><span class="compass w">西</span><span class="compass e">東</span>
+  <div class="beds">
+    <div class="bed">
+      <div class="bed-no">1番</div>
+      <div class="col">
+        <div class="seg harvest" style="flex:1"><span class="ic">🪴</span><span class="nm">里芋</span><span class="st">2株残り<br>掘りどき</span></div>
+        <div class="seg grow" style="flex:1"><span class="ic">🥬</span><span class="nm">白菜</span><span class="st">3株<br>まだ小さい</span></div>
+        <div class="seg grow" style="flex:2"><span class="ic">🫛</span><span class="nm">そら豆</span><span class="st">5株<br>元気！</span></div>
+      </div>
+    </div>
+    <div class="bed">
+      <div class="bed-no">2番</div>
+      <div class="col">
+        <div class="seg grow" style="flex:1.4"><span class="ic">🧄</span><span class="nm">にんにく</span><span class="st">稲わらの中<br>から伸びてる</span></div>
+        <div class="seg harvest" style="flex:0.8"><span class="ic">🥬</span><span class="nm">レタス</span><span class="st">緑と赤<br>食べごろ</span></div>
+        <div class="seg new q" style="flex:2"><span class=qb>？</span><span class="ic">🧅</span><span class="nm">たまねぎ</span><span class="st">苗を植えた<br>もみ殻</span></div>
+      </div>
+    </div>
+    <div class="bed">
+      <div class="bed-no">3番</div>
+      <div class="col">
+        <div class="seg new" style="flex:2"><span class="ic">🤍</span><span class="nm">大根</span><span class="st">芽が出た！<br>11月まき</span></div>
+        <div class="seg grow" style="flex:2"><span class="ic">🧅</span><span class="nm">たまねぎ</span><span class="st">もみ殻を<br>まいた</span></div>
+      </div>
+    </div>
+    <div class="bed">
+      <div class="bed-no">4番</div>
+      <div class="col">
+        <div class="seg mulch" style="flex:1"><span class="ic">🥔</span><span class="nm">秋じゃが<br>いも</span><span class="st">2列に<br>ずらっと<br>育ってきた<br><br>霜よけが<br>まだ</span></div>
+      </div>
+    </div>
+    <div class="bed">
+      <div class="bed-no">5番</div>
+      <div class="col">
+        <div class="seg new q" style="flex:1.8"><span class=qb>？</span><span class="ic">🧅</span><span class="nm">たまねぎ</span><span class="st">苗を植えた<br>もみ殻</span></div>
+        <div class="seg empty" style="flex:1.4"><span class="ic">🟫</span><span class="nm">空き</span><span class="st">掘りあと</span></div>
+        <div class="seg done q" style="flex:0.9"><span class=qb>？</span><span class="ic">🍆</span><span class="nm">残り1株</span><span class="st">枯れかけ</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+<div style="height:14px"></div>
+
+<div class="card">
+  <h2>🔄 11/19からの変化</h2>
+  <ul>
+    <li><b>2番南</b>：大根ときゅうりがなくなり、細い苗（たまねぎ？）を植えて、もみ殻をまいた</li>
+    <li><b>3番北</b>：11月にまいた大根の芽が出た</li>
+    <li><b>3番南</b>：たまねぎにもみ殻をまいた。一緒にあった大根はなくなった</li>
+    <li><b>4番</b>：じゃがいもが2列そろって育ってきた</li>
+    <li><b>5番</b>：生姜・落花生・なすがほぼなくなり、北側に細い苗（たまねぎ？）を植えた</li>
+    <li>きゅうりの支柱とネットを片付けた</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h2>👍 良くなったところ</h2>
+  <div class="pair"><div class="r g2">◎</div><div><div class="t">もみ殻をまいた（2番・3番・5番）</div><div class="d">寒さ・乾燥・泥はねを防いでくれます。前回の「やること」がひとつ完了です。</div></div></div>
+  <div class="pair"><div class="r g2">◎</div><div><div class="t">5番と支柱の片付け</div><div class="d">ためていた収穫と片付けが一気に進みました。2番・3番の日当たりも良くなっています。</div></div></div>
+  <div class="pair"><div class="r g2">◎</div><div><div class="t">1番：そら豆5株</div><div class="d">葉の色が濃く、わき芽も出ています。冬越し前としてとても良い姿です。</div></div></div>
+</div>
+
+<div class="card">
+  <h2>⚠️ 気をつけたいところ</h2>
+  <div class="pair"><div class="r ng">△</div><div><div class="t">1番と2番の間の溝に水がたまっている（南側）</div><div class="d">そら豆・たまねぎは湿りすぎが苦手で、根が傷みやすくなります。南の端まで<b>溝を少し掘って水の逃げ道</b>を作ってあげましょう。</div></div></div>
+  <div class="pair"><div class="r ng">△</div><div><div class="t">じゃがいもの霜よけがまだ</div><div class="d">葉は霜に当たると一晩で枯れます。<b>不織布</b>をかけると、その分いもが太れます。余っている緑の支柱を重しに使えます。</div></div></div>
+  <div class="pair"><div class="r ng">△</div><div><div class="t">小さいじゃがいもの食べ方</div><div class="d">今年は小ぶりになりそうです。<b>小さすぎるいも・緑色のところ・芽</b>には体に良くない成分が多いので、とくに子どもには食べさせないようにしましょう。</div></div></div>
+</div>
+
+<div class="card">
+  <h2>✅ これからやること（急ぐ順）</h2>
+  <ol>
+    <li><b>里芋を掘る（1番北）</b>：葉が黄色くなってきました。強い霜の前に。すぐ南の白菜の根を傷めないよう、北側からスコップを入れる。</li>
+    <li><b>じゃがいもに不織布（4番）</b>：霜の予報が出る前に。</li>
+    <li><b>溝の水を抜く（1番と2番の間）</b>：南の端に逃げ道を作る。</li>
+    <li><b>白菜と大根の芽にも不織布（1番・3番北）</b>：寒さで止まりがちな育ちを助けます。</li>
+    <li><b>レタスを食べる（2番）</b>：外の葉から摘むと長く楽しめます。</li>
+    <li><b>5番の片付け</b>：抜いた株と残り1株を片付け、空きは土をざっくり掘り返して寒さに当てる（虫や病気が減ります）。</li>
+    <li><b>たまねぎの手入れ</b>：霜柱で浮いた苗は、根元を踏んで戻す。追肥は、前からある3番が12月下旬、新しい苗は1月上旬、どちらも最後は2月下旬。</li>
+  </ol>
+</div>
+
+<div class="card">
+  <h2>🧺 これからの収穫目安</h2>
+  <table>
+    <tr><th>作物</th><th>目安</th></tr>
+    <tr><td>🪴 里芋（1番）</td><td>今すぐ</td></tr>
+    <tr><td>🥬 レタス（2番）</td><td>今から。外の葉から少しずつ</td></tr>
+    <tr><td>🥔 秋じゃがいも（4番）</td><td>霜で葉が枯れたら、晴れた日に。12月中〜下旬</td></tr>
+    <tr><td>🥬 白菜（1番）</td><td>1〜2月。巻かなければ葉を摘んで</td></tr>
+    <tr><td>🤍 大根（3番北）</td><td>2〜3月。小ぶり</td></tr>
+    <tr><td>🫛 そら豆（1番）</td><td>来年5月</td></tr>
+    <tr><td>🧄 にんにく（2番）</td><td>来年5〜6月</td></tr>
+    <tr><td>🧅 たまねぎ（2・3・5番）</td><td>来年6月ごろ</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>🌸 春に向けて</h2>
+  <ul>
+    <li><b>5番</b>はなすのあとなので、来年は同じ仲間（なす・トマト・ピーマン・じゃがいも）を避ける</li>
+    <li><b>4番</b>もじゃがいものあとは同じ。えだまめ・とうもろこし・葉物が向いています</li>
+  </ul>
+</div>
+
+<a class="home" href="./">← ぽよちゃん農園トップ（過去のマップ）</a>
+
+</div>
+</body>
+</html>
